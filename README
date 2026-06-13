@@ -1,0 +1,7 @@
+brew install --cask hammerspoon  
+  
+Launch Hammerspoon, click "Reload Config", grant Accessibility permissions when prompted, and you're done.  
+
+Copy contents of .hammerspoon/init.lua to ~/.hammerspoon/init.lua
+
+
