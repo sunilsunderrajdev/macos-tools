@@ -1,7 +1,42 @@
-brew install --cask hammerspoon  
-  
-Launch Hammerspoon, click "Reload Config", grant Accessibility permissions when prompted, and you're done.  
+# macOS Tiling Shortcuts
 
-Copy contents of .hammerspoon/init.lua to ~/.hammerspoon/init.lua
+Window tiling automation for macOS using Hammerspoon.
 
+## Installation
 
+1. Install Hammerspoon:
+
+   brew install --cask hammerspoon
+
+2. Copy the config:
+
+   cp .hammerspoon/init.lua ~/.hammerspoon/init.lua
+
+3. Launch Hammerspoon from your Applications folder.
+
+4. Click the Hammerspoon menubar icon → "Reload Config".
+
+5. Grant Accessibility permissions when prompted (System Settings → Privacy & Security → Accessibility).
+
+## Shortcuts
+
+| Shortcut                      | Action                                      |
+|-------------------------------|---------------------------------------------|
+| ctrl + option + ←             | Move focused window to left half            |
+| ctrl + option + →             | Move focused window to right half           |
+| ctrl + option + ↑             | Fullscreen focused window (no macOS chrome) |
+| ctrl + option + ↓             | Maximize all windows across all screens     |
+| ctrl + option + cmd + ↓       | Apply app layout config (see below)         |
+
+## App Layout Config
+
+You can define a static layout that maps specific apps to the left or right half of the screen.
+Edit the `appLayout` table in `init.lua`:
+
+```lua
+local appLayout = {
+    ["Google Chrome"] = "left",
+    ["Safari"]        = "right",
+    ["iTerm2"]        = "left",
+    ["Slack"]         = "right",
+}
